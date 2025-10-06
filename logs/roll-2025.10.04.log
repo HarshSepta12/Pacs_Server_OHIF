@@ -1,0 +1,204 @@
+11:16:03.483 INFO  starting... 
+11:16:03.581 INFO  web-server listening on port: 5001 
+11:16:03.581 INFO  pacs-server listening on port: 8888 
+11:16:03.581 INFO  sending C-ECHO to target: DICOMWEB_PACS 
+11:16:03.584 INFO  Request Parameters: ====================== BEGIN A-ASSOCIATE-RQ =====================
+Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.8
+Our Implementation Version Name:   OFFIS_DCMTK_368
+Their Implementation Class UID:    
+Their Implementation Version Name: 
+Application Context Name:    1.2.840.10008.3.1.1.1
+Calling Application Name:    DICOMWEB_PACS
+Called Application Name:     DICOMWEB_PACS
+Responding Application Name: 
+Our Max PDU Receive Size:    16384
+Their Max PDU Receive Size:  0
+Presentation Contexts:
+  Context ID:        1 (Proposed)
+    Abstract Syntax: =VerificationSOPClass
+    Proposed SCP/SCU Role: Default
+    Proposed Transfer Syntax(es):
+      =LittleEndianImplicit
+Requested Extended Negotiation: none
+Accepted Extended Negotiation:  none
+Requested User Identity Negotiation: none
+User Identity Negotiation Response:  none
+======================= END A-ASSOCIATE-RQ ====================== 
+11:16:03.589 INFO  Requesting Association 
+11:16:04.094 INFO  Association Parameters Negotiated: ====================== BEGIN A-ASSOCIATE-RQ =====================
+Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.8
+Our Implementation Version Name:   OFFIS_DCMTK_368
+Their Implementation Class UID:    1.2.276.0.7230010.3.0.3.6.8
+Their Implementation Version Name: OFFIS_DCMTK_368
+Application Context Name:    1.2.840.10008.3.1.1.1
+Calling Application Name:    DICOMWEB_PACS
+Called Application Name:     DICOMWEB_PACS
+Responding Application Name: DICOMWEB_PACS
+Our Max PDU Receive Size:    16384
+Their Max PDU Receive Size:  16384
+Presentation Contexts:
+  Context ID:        1 (Accepted)
+    Abstract Syntax: =VerificationSOPClass
+    Proposed SCP/SCU Role: Default
+    Accepted SCP/SCU Role: Default
+    Accepted Transfer Syntax: =LittleEndianImplicit
+Requested Extended Negotiation: none
+Accepted Extended Negotiation:  none
+Requested User Identity Negotiation: none
+User Identity Negotiation Response:  none
+======================= END A-ASSOCIATE-RQ ====================== 
+11:16:04.128 INFO  request succeeded 
+11:27:54.037 INFO  starting... 
+11:27:54.097 INFO  web-server listening on port: 5001 
+11:27:54.097 INFO  pacs-server listening on port: 8888 
+11:27:54.098 INFO  sending C-ECHO to target: DICOMWEB_PACS 
+11:27:54.102 INFO  Request Parameters: ====================== BEGIN A-ASSOCIATE-RQ =====================
+Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.8
+Our Implementation Version Name:   OFFIS_DCMTK_368
+Their Implementation Class UID:    
+Their Implementation Version Name: 
+Application Context Name:    1.2.840.10008.3.1.1.1
+Calling Application Name:    DICOMWEB_PACS
+Called Application Name:     DICOMWEB_PACS
+Responding Application Name: 
+Our Max PDU Receive Size:    16384
+Their Max PDU Receive Size:  0
+Presentation Contexts:
+  Context ID:        1 (Proposed)
+    Abstract Syntax: =VerificationSOPClass
+    Proposed SCP/SCU Role: Default
+    Proposed Transfer Syntax(es):
+      =LittleEndianImplicit
+Requested Extended Negotiation: none
+Accepted Extended Negotiation:  none
+Requested User Identity Negotiation: none
+User Identity Negotiation Response:  none
+======================= END A-ASSOCIATE-RQ ====================== 
+11:27:54.109 INFO  Requesting Association 
+11:27:54.610 INFO  Association Parameters Negotiated: ====================== BEGIN A-ASSOCIATE-RQ =====================
+Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.8
+Our Implementation Version Name:   OFFIS_DCMTK_368
+Their Implementation Class UID:    1.2.276.0.7230010.3.0.3.6.8
+Their Implementation Version Name: OFFIS_DCMTK_368
+Application Context Name:    1.2.840.10008.3.1.1.1
+Calling Application Name:    DICOMWEB_PACS
+Called Application Name:     DICOMWEB_PACS
+Responding Application Name: DICOMWEB_PACS
+Our Max PDU Receive Size:    16384
+Their Max PDU Receive Size:  16384
+Presentation Contexts:
+  Context ID:        1 (Accepted)
+    Abstract Syntax: =VerificationSOPClass
+    Proposed SCP/SCU Role: Default
+    Accepted SCP/SCU Role: Default
+    Accepted Transfer Syntax: =LittleEndianImplicit
+Requested Extended Negotiation: none
+Accepted Extended Negotiation:  none
+Requested User Identity Negotiation: none
+User Identity Negotiation Response:  none
+======================= END A-ASSOCIATE-RQ ====================== 
+11:27:54.615 INFO  request succeeded 
+13:03:35.370 INFO  starting... 
+13:03:35.419 INFO  web-server listening on port: 5001 
+13:03:35.419 INFO  pacs-server listening on port: 8888 
+13:03:35.419 INFO  sending C-ECHO to target: DICOMWEB_PACS 
+13:03:35.422 INFO  Request Parameters: ====================== BEGIN A-ASSOCIATE-RQ =====================
+Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.8
+Our Implementation Version Name:   OFFIS_DCMTK_368
+Their Implementation Class UID:    
+Their Implementation Version Name: 
+Application Context Name:    1.2.840.10008.3.1.1.1
+Calling Application Name:    DICOMWEB_PACS
+Called Application Name:     DICOMWEB_PACS
+Responding Application Name: 
+Our Max PDU Receive Size:    16384
+Their Max PDU Receive Size:  0
+Presentation Contexts:
+  Context ID:        1 (Proposed)
+    Abstract Syntax: =VerificationSOPClass
+    Proposed SCP/SCU Role: Default
+    Proposed Transfer Syntax(es):
+      =LittleEndianImplicit
+Requested Extended Negotiation: none
+Accepted Extended Negotiation:  none
+Requested User Identity Negotiation: none
+User Identity Negotiation Response:  none
+======================= END A-ASSOCIATE-RQ ====================== 
+13:03:35.424 INFO  Requesting Association 
+13:03:35.929 INFO  Association Parameters Negotiated: ====================== BEGIN A-ASSOCIATE-RQ =====================
+Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.8
+Our Implementation Version Name:   OFFIS_DCMTK_368
+Their Implementation Class UID:    1.2.276.0.7230010.3.0.3.6.8
+Their Implementation Version Name: OFFIS_DCMTK_368
+Application Context Name:    1.2.840.10008.3.1.1.1
+Calling Application Name:    DICOMWEB_PACS
+Called Application Name:     DICOMWEB_PACS
+Responding Application Name: DICOMWEB_PACS
+Our Max PDU Receive Size:    16384
+Their Max PDU Receive Size:  16384
+Presentation Contexts:
+  Context ID:        1 (Accepted)
+    Abstract Syntax: =VerificationSOPClass
+    Proposed SCP/SCU Role: Default
+    Accepted SCP/SCU Role: Default
+    Accepted Transfer Syntax: =LittleEndianImplicit
+Requested Extended Negotiation: none
+Accepted Extended Negotiation:  none
+Requested User Identity Negotiation: none
+User Identity Negotiation Response:  none
+======================= END A-ASSOCIATE-RQ ====================== 
+13:03:35.956 INFO  request succeeded 
+13:07:44.151 INFO  shutting down...SIGINT 
+13:07:44.168 INFO  sending shutdown request to target: DICOMWEB_PACS 
+14:59:13.078 INFO  starting... 
+14:59:13.125 INFO  web-server listening on port: 5001 
+14:59:13.125 INFO  pacs-server listening on port: 8888 
+14:59:13.125 INFO  sending C-ECHO to target: DICOMWEB_PACS 
+14:59:13.127 INFO  Request Parameters: ====================== BEGIN A-ASSOCIATE-RQ =====================
+Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.8
+Our Implementation Version Name:   OFFIS_DCMTK_368
+Their Implementation Class UID:    
+Their Implementation Version Name: 
+Application Context Name:    1.2.840.10008.3.1.1.1
+Calling Application Name:    DICOMWEB_PACS
+Called Application Name:     DICOMWEB_PACS
+Responding Application Name: 
+Our Max PDU Receive Size:    16384
+Their Max PDU Receive Size:  0
+Presentation Contexts:
+  Context ID:        1 (Proposed)
+    Abstract Syntax: =VerificationSOPClass
+    Proposed SCP/SCU Role: Default
+    Proposed Transfer Syntax(es):
+      =LittleEndianImplicit
+Requested Extended Negotiation: none
+Accepted Extended Negotiation:  none
+Requested User Identity Negotiation: none
+User Identity Negotiation Response:  none
+======================= END A-ASSOCIATE-RQ ====================== 
+14:59:13.129 INFO  Requesting Association 
+14:59:13.633 INFO  Association Parameters Negotiated: ====================== BEGIN A-ASSOCIATE-RQ =====================
+Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.8
+Our Implementation Version Name:   OFFIS_DCMTK_368
+Their Implementation Class UID:    1.2.276.0.7230010.3.0.3.6.8
+Their Implementation Version Name: OFFIS_DCMTK_368
+Application Context Name:    1.2.840.10008.3.1.1.1
+Calling Application Name:    DICOMWEB_PACS
+Called Application Name:     DICOMWEB_PACS
+Responding Application Name: DICOMWEB_PACS
+Our Max PDU Receive Size:    16384
+Their Max PDU Receive Size:  16384
+Presentation Contexts:
+  Context ID:        1 (Accepted)
+    Abstract Syntax: =VerificationSOPClass
+    Proposed SCP/SCU Role: Default
+    Accepted SCP/SCU Role: Default
+    Accepted Transfer Syntax: =LittleEndianImplicit
+Requested Extended Negotiation: none
+Accepted Extended Negotiation:  none
+Requested User Identity Negotiation: none
+User Identity Negotiation Response:  none
+======================= END A-ASSOCIATE-RQ ====================== 
+14:59:13.655 INFO  request succeeded 
+15:20:07.632 INFO  shutting down...SIGINT 
+15:20:07.637 INFO  sending shutdown request to target: DICOMWEB_PACS 

@@ -1,0 +1,42 @@
+WARN  [24-09-2025 10:04:49:790]: instance already registered, ignoring
+ERROR [25-09-2025 06:34:23:012]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [25-09-2025 06:34:39:374]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [25-09-2025 06:34:42:171]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+WARN  [25-09-2025 06:43:16:986]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [25-09-2025 06:43:17:064]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [25-09-2025 06:43:17:125]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [25-09-2025 06:43:17:204]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [25-09-2025 06:43:17:268]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [25-09-2025 06:43:17:343]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [25-09-2025 06:43:17:422]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [25-09-2025 06:43:17:487]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [25-09-2025 06:43:17:549]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [25-09-2025 06:43:17:614]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [25-09-2025 07:51:18:335]: instance already registered, ignoring
+WARN  [25-09-2025 07:51:22:642]: instance already registered, ignoring
+ERROR [25-09-2025 12:20:14:536]: Association Reject Failed: 0006:0303 DUL Finite State Machine Error: No action defined, state 1 event 7
+WARN  [03-10-2025 05:32:25:055]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [03-10-2025 05:32:25:138]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [03-10-2025 05:32:25:212]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [03-10-2025 05:32:25:289]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [03-10-2025 05:32:25:370]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [03-10-2025 05:32:25:449]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [03-10-2025 05:32:25:523]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [03-10-2025 05:32:25:601]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [03-10-2025 05:32:25:698]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+WARN  [03-10-2025 05:32:25:792]: DcmItem: Dataset not in ascending tag order, at element (0029,1160)
+ERROR [03-10-2025 05:32:30:395]: Association Request Failed: 0006:031a DUL network read timeout
+ERROR [03-10-2025 09:58:07:250]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 09:58:45:062]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 09:58:47:387]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 09:59:02:918]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 09:59:07:019]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 09:59:15:149]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 09:59:33:054]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 10:00:03:067]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 10:00:05:050]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 10:00:09:747]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 10:00:17:791]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 10:00:21:994]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 10:00:45:401]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.
+ERROR [03-10-2025 10:01:03:041]: Association Request Failed: 0006:031c TCP Initialization Error: The operation completed successfully.

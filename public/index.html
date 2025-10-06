@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DICOM PACS Server - Web Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.connected { background: #10b981; }
+        .status-dot.disconnected { background: #ef4444; }
+        .status-dot.checking { background: #f59e0b; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab:hover {
+            background: #e2e8f0;
+        }
+
+        .tab.active {
+            color: #667eea;
+            background: white;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .search-section {
+            background: #f8fafc;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .form-group input {
+            padding: 10px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results-section {
+            margin-top: 30px;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .results-header h2 {
+            font-size: 20px;
+            color: #1e293b;
+        }
+
+        .results-count {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        th {
+            padding: 14px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 14px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 14px;
+            color: #1e293b;
+        }
+
+        tbody tr {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tbody tr.selected {
+            background: #ede9fe;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            padding: 8px;
+            border: none;
+            background: #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover {
+            background: #cbd5e1;
+            transform: scale(1.1);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="9" y1="9" x2="15" y2="9"></line>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                </svg>
+                DICOM PACS Server
+            </h1>
+            <div class="status">
+                <div class="status-dot checking" id="statusDot"></div>
+                <span id="statusText">Checking...</span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('studies')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                Studies
+            </button>
+            <button class="tab" onclick="switchTab('series')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Series
+            </button>
+            <button class="tab" onclick="switchTab('instances')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                Instances
+            </button>
+            <button class="tab" onclick="switchTab('config')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6m-7.07-7.07l4.24 4.24m6.36 0l4.24-4.24M1 12h6m6 0h6M4.93 4.93l4.24 4.24m6.36 0l4.24-4.24"></path>
+                </svg>
+                Configuration
+            </button>
+        </div>
+
+        <div class="content">
+            <div id="errorContainer"></div>
+
+            <div class="search-section">
+                <h3 style="margin-bottom: 16px; color: #1e293b;">Search Parameters</h3>
+                <div class="search-grid">
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <input type="text" id="patientName" placeholder="Enter patient name">
+                    </div>
+                    <div class="form-group">
+                        <label>Patient ID</label>
+                        <input type="text" id="patientId" placeholder="Enter patient ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Study Date</label>
+                        <input type="date" id="studyDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Study Description</label>
+                        <input type="text" id="studyDescription" placeholder="Enter description">
+                    </div>
+                    <div class="form-group">
+                        <label>Modality</label>
+                        <input type="text" id="modality" placeholder="e.g., CT, MR, XR">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-primary" onclick="searchStudies()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        Search Studies
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearSearch()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <polyline points="23 20 23 14 17 14"></polyline>
+                            <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+                        </svg>
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <div id="breadcrumbContainer"></div>
+
+            <div class="results-section">
+                <div class="results-header">
+                    <h2 id="resultsTitle">Search Results</h2>
+                    <span class="results-count" id="resultsCount">0 items</span>
+                </div>
+                <div id="resultsContainer">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <p>Search for studies to view results</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration Management
+        const CONFIG_KEY = 'dicom_pacs_config';
+        
+        let appConfig = {
+            serverUrl: window.location.origin,
+            apiPrefix: '/rs',
+            autoRefreshInterval: 30000,
+            resultsPerPage: 50,
+            dateFormat: 'YYYY-MM-DD',
+            enableLogging: false,
+            theme: 'default'
+        };
+
+        // Load configuration from localStorage
+        function loadConfig() {
+            const saved = localStorage.getItem(CONFIG_KEY);
+            if (saved) {
+                try {
+                    appConfig = { ...appConfig, ...JSON.parse(saved) };
+                    console.log('Configuration loaded:', appConfig);
+                } catch (e) {
+                    console.error('Failed to load config:', e);
+                }
+            }
+        }
+
+        // Save configuration to localStorage
+        function saveConfig() {
+            try {
+                localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
+                showSuccess('Configuration saved successfully!');
+                console.log('Configuration saved:', appConfig);
+            } catch (e) {
+                showError('Failed to save configuration: ' + e.message);
+            }
+        }
+
+        // Reset configuration to defaults
+        function resetConfig() {
+            if (confirm('Are you sure you want to reset all settings to default?')) {
+                localStorage.removeItem(CONFIG_KEY);
+                appConfig = {
+                    serverUrl: window.location.origin,
+                    apiPrefix: '/rs',
+                    autoRefreshInterval: 30000,
+                    resultsPerPage: 50,
+                    dateFormat: 'YYYY-MM-DD',
+                    enableLogging: false,
+                    theme: 'default'
+                };
+                displayConfigTab();
+                showSuccess('Configuration reset to defaults!');
+            }
+        }
+
+        let currentStudy = null;
+        let currentSeries = null;
+        let studiesData = [];
+        let seriesData = [];
+        let instancesData = [];
+        let refreshInterval = null;
+
+        async function checkServerStatus() {
+            try {
+                const response = await fetch(`${appConfig.serverUrl}${appConfig.apiPrefix}/studies?limit=1`);
+                const statusDot = document.getElementById('statusDot');
+                const statusText = document.getElementById('statusText');
+                
+                if (response.ok) {
+                    statusDot.className = 'status-dot connected';
+                    statusText.textContent = 'Connected';
+                } else {
+                    statusDot.className = 'status-dot disconnected';
+                    statusText.textContent = 'Error';
+                }
+            } catch (err) {
+                const statusDot = document.getElementById('statusDot');
+                const statusText = document.getElementById('statusText');
+                statusDot.className = 'status-dot disconnected';
+                statusText.textContent = 'Disconnected';
+                if (appConfig.enableLogging) console.error('Status check failed:', err);
+            }
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.closest('.tab').classList.add('active');
+            
+            if (tab === 'studies') {
+                displayStudies();
+            } else if (tab === 'series' && currentStudy) {
+                displaySeries();
+            } else if (tab === 'instances' && currentSeries) {
+                displayInstances();
+            } else if (tab === 'config') {
+                displayConfigTab();
+            }
+        }
+
+        function displayConfigTab() {
+            updateBreadcrumb([{ label: 'Configuration', click: null }]);
+            document.getElementById('resultsTitle').textContent = 'System Configuration';
+            document.getElementById('resultsCount').textContent = '';
+            
+            const configHtml = `
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="search-section" style="margin-bottom: 20px;">
+                        <h3 style="margin-bottom: 16px; color: #1e293b;">Server Settings</h3>
+                        <div class="search-grid">
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label>Server URL</label>
+                                <input type="text" id="configServerUrl" value="${appConfig.serverUrl}" placeholder="http://localhost:8080">
+                            </div>
+                            <div class="form-group">
+                                <label>API Prefix</label>
+                                <input type="text" id="configApiPrefix" value="${appConfig.apiPrefix}" placeholder="/rs">
+                            </div>
+                            <div class="form-group">
+                                <label>Auto Refresh (ms)</label>
+                                <input type="number" id="configRefreshInterval" value="${appConfig.autoRefreshInterval}" min="5000" step="1000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="search-section" style="margin-bottom: 20px;">
+                        <h3 style="margin-bottom: 16px; color: #1e293b;">Display Settings</h3>
+                        <div class="search-grid">
+                            <div class="form-group">
+                                <label>Results Per Page</label>
+                                <input type="number" id="configResultsPerPage" value="${appConfig.resultsPerPage}" min="10" max="500">
+                            </div>
+                            <div class="form-group">
+                                <label>Date Format</label>
+                                <select id="configDateFormat" style="padding: 10px 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                                    <option value="YYYY-MM-DD" ${appConfig.dateFormat === 'YYYY-MM-DD' ? 'selected' : ''}>YYYY-MM-DD</option>
+                                    <option value="DD-MM-YYYY" ${appConfig.dateFormat === 'DD-MM-YYYY' ? 'selected' : ''}>DD-MM-YYYY</option>
+                                    <option value="MM/DD/YYYY" ${appConfig.dateFormat === 'MM/DD/YYYY' ? 'selected' : ''}>MM/DD/YYYY</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="search-section" style="margin-bottom: 20px;">
+                        <h3 style="margin-bottom: 16px; color: #1e293b;">Advanced Settings</h3>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" id="configEnableLogging" ${appConfig.enableLogging ? 'checked' : ''} 
+                                    style="width: 18px; height: 18px; cursor: pointer;">
+                                <span style="font-size: 14px; color: #475569;">Enable Console Logging</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; justify-content: center;">
+                        <button class="btn btn-primary" onclick="saveConfiguration()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            Save Configuration
+                        </button>
+                        <button class="btn btn-secondary" onclick="testConnection()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            Test Connection
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetConfig()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="1 4 1 10 7 10"></polyline>
+                                <polyline points="23 20 23 14 17 14"></polyline>
+                                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+                            </svg>
+                            Reset to Defaults
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 30px; padding: 20px; background: #f8fafc; border-radius: 12px; border-left: 4px solid #667eea;">
+                        <h4 style="color: #1e293b; margin-bottom: 12px;">Configuration Info</h4>
+                        <div style="font-size: 13px; color: #64748b; line-height: 1.8;">
+                            <p><strong>Server URL:</strong> Base URL of your DICOM PACS server</p>
+                            <p><strong>API Prefix:</strong> REST API endpoint prefix (default: /rs)</p>
+                            <p><strong>Auto Refresh:</strong> Interval for status checks in milliseconds</p>
+                            <p><strong>Results Per Page:</strong> Maximum number of results to display</p>
+                            <p style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                                <strong>Note:</strong> Configuration is saved in browser localStorage and persists across sessions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('resultsContainer').innerHTML = configHtml;
+        }
+
+        function saveConfiguration() {
+            appConfig.serverUrl = document.getElementById('configServerUrl').value.trim();
+            appConfig.apiPrefix = document.getElementById('configApiPrefix').value.trim();
+            appConfig.autoRefreshInterval = parseInt(document.getElementById('configRefreshInterval').value);
+            appConfig.resultsPerPage = parseInt(document.getElementById('configResultsPerPage').value);
+            appConfig.dateFormat = document.getElementById('configDateFormat').value;
+            appConfig.enableLogging = document.getElementById('configEnableLogging').checked;
+            
+            saveConfig();
+            
+            // Restart auto-refresh with new interval
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+            refreshInterval = setInterval(checkServerStatus, appConfig.autoRefreshInterval);
+            
+            // Recheck server status
+            checkServerStatus();
+        }
+
+        async function testConnection() {
+            const testUrl = document.getElementById('configServerUrl').value.trim();
+            const testPrefix = document.getElementById('configApiPrefix').value.trim();
+            
+            showLoading();
+            
+            try {
+                const response = await fetch(`${testUrl}${testPrefix}/studies?limit=1`);
+                if (response.ok) {
+                    document.getElementById('resultsContainer').innerHTML = `
+                        <div style="text-align: center; padding: 60px 20px;">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" style="margin-bottom: 16px;">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <h3 style="color: #10b981; margin-bottom: 8px;">Connection Successful!</h3>
+                            <p style="color: #64748b;">Successfully connected to ${testUrl}${testPrefix}</p>
+                            <button class="btn btn-primary" onclick="displayConfigTab()" style="margin-top: 20px;">Back to Configuration</button>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (err) {
+                document.getElementById('resultsContainer').innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px;">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" style="margin-bottom: 16px;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                        <h3 style="color: #ef4444; margin-bottom: 8px;">Connection Failed</h3>
+                        <p style="color: #64748b; margin-bottom: 8px;">Could not connect to ${testUrl}${testPrefix}</p>
+                        <p style="color: #94a3b8; font-size: 13px;">${err.message}</p>
+                        <button class="btn btn-primary" onclick="displayConfigTab()" style="margin-top: 20px;">Back to Configuration</button>
+                    </div>
+                `;
+            }
+        }
+
+        function showSuccess(message) {
+            const container = document.getElementById('errorContainer');
+            container.innerHTML = `
+                <div style="background: #d1fae5; color: #065f46; padding: 16px; border-radius: 8px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    ${message}
+                </div>
+            `;
+            setTimeout(() => container.innerHTML = '', 3000);
+        }
+
+        function showError(message) {
+            const container = document.getElementById('errorContainer');
+            container.innerHTML = `
+                <div class="error">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    ${message}
+                </div>
+            `;
+            setTimeout(() => container.innerHTML = '', 5000);
+        }
+
+        function showLoading() {
+            document.getElementById('resultsContainer').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading data...</p>
+                </div>
+            `;
+        }
+
+        function clearSearch() {
+            document.getElementById('patientName').value = '';
+            document.getElementById('patientId').value = '';
+            document.getElementById('studyDate').value = '';
+            document.getElementById('studyDescription').value = '';
+            document.getElementById('modality').value = '';
+            studiesData = [];
+            seriesData = [];
+            instancesData = [];
+            currentStudy = null;
+            currentSeries = null;
+            displayStudies();
+        }
+
+        async function searchStudies() {
+            showLoading();
+            const params = new URLSearchParams();
+            
+            const patientName = document.getElementById('patientName').value;
+            const patientId = document.getElementById('patientId').value;
+            const studyDate = document.getElementById('studyDate').value;
+            const studyDescription = document.getElementById('studyDescription').value;
+            const modality = document.getElementById('modality').value;
+
+            if (patientName) params.append('PatientName', patientName);
+            if (patientId) params.append('PatientID', patientId);
+            if (studyDate) params.append('StudyDate', studyDate.replace(/-/g, ''));
+            if (studyDescription) params.append('StudyDescription', studyDescription);
+            if (modality) params.append('Modality', modality);
+
+            try {
+                const response = await fetch(`${appConfig.serverUrl}${appConfig.apiPrefix}/studies?${params.toString()}`);
+                if (!response.ok) throw new Error('Failed to fetch studies');
+                
+                studiesData = await response.json();
+                displayStudies();
+            } catch (err) {
+                showError(err.message);
+                document.getElementById('resultsContainer').innerHTML = '<div class="empty-state"><p>Error loading data</p></div>';
+                if (appConfig.enableLogging) console.error('Search failed:', err);
+            }
+        }
+
+        function displayStudies() {
+            updateBreadcrumb([{ label: 'Studies', click: null }]);
+            document.getElementById('resultsTitle').textContent = 'Studies';
+            document.getElementById('resultsCount').textContent = `${studiesData.length} items`;
+
+            if (studiesData.length === 0) {
+                document.getElementById('resultsContainer').innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        </svg>
+                        <p>No studies found</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const table = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Patient ID</th>
+                                <th>Study Date</th>
+                                <th>Study Description</th>
+                                <th>Modality</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${studiesData.map((study, idx) => {
+                                const patientName = study['00100010']?.Value?.[0]?.Alphabetic || 'N/A';
+                                const patientId = study['00100020']?.Value?.[0] || 'N/A';
+                                const studyDate = study['00080020']?.Value?.[0] || 'N/A';
+                                const studyDesc = study['00081030']?.Value?.[0] || 'N/A';
+                                const modality = study['00080061']?.Value?.[0] || 'N/A';
+                                const studyUid = study['0020000D']?.Value?.[0];
+                                
+                                return `
+                                    <tr onclick="selectStudy(${idx})">
+                                        <td>${patientName}</td>
+                                        <td>${patientId}</td>
+                                        <td>${studyDate}</td>
+                                        <td>${studyDesc}</td>
+                                        <td>${modality}</td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="icon-btn" onclick="event.stopPropagation(); loadSeries('${studyUid}', ${idx})" title="View Series">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            document.getElementById('resultsContainer').innerHTML = table;
+        }
+
+        async function loadSeries(studyUid, studyIdx) {
+            showLoading();
+            currentStudy = studiesData[studyIdx];
+            
+            try {
+                const response = await fetch(`${appConfig.serverUrl}${appConfig.apiPrefix}/studies/${studyUid}/series`);
+                if (!response.ok) throw new Error('Failed to fetch series');
+                
+                seriesData = await response.json();
+                displaySeries();
+                
+                document.querySelectorAll('.tab').forEach((t, i) => {
+                    t.classList.remove('active');
+                    if (i === 1) t.classList.add('active');
+                });
+            } catch (err) {
+                showError(err.message);
+                if (appConfig.enableLogging) console.error('Load series failed:', err);
+            }
+        }
+
+        function displaySeries() {
+            const patientName = currentStudy['00100010']?.Value?.[0]?.Alphabetic || 'N/A';
+            updateBreadcrumb([
+                { label: 'Studies', click: 'displayStudies()' },
+                { label: patientName, click: null }
+            ]);
+            
+            document.getElementById('resultsTitle').textContent = 'Series';
+            document.getElementById('resultsCount').textContent = `${seriesData.length} items`;
+
+            const table = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Series Number</th>
+                                <th>Modality</th>
+                                <th>Series Description</th>
+                                <th>Number of Images</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${seriesData.map((series, idx) => {
+                                const seriesNum = series['00200011']?.Value?.[0] || 'N/A';
+                                const modality = series['00080060']?.Value?.[0] || 'N/A';
+                                const seriesDesc = series['0008103E']?.Value?.[0] || 'N/A';
+                                const numImages = series['00201209']?.Value?.[0] || 'N/A';
+                                const studyUid = series['0020000D']?.Value?.[0];
+                                const seriesUid = series['0020000E']?.Value?.[0];
+                                
+                                return `
+                                    <tr onclick="selectSeries(${idx})">
+                                        <td>${seriesNum}</td>
+                                        <td>${modality}</td>
+                                        <td>${seriesDesc}</td>
+                                        <td>${numImages}</td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="icon-btn" onclick="event.stopPropagation(); loadInstances('${studyUid}', '${seriesUid}', ${idx})" title="View Instances">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            document.getElementById('resultsContainer').innerHTML = table;
+        }
+
+        async function loadInstances(studyUid, seriesUid, seriesIdx) {
+            showLoading();
+            currentSeries = seriesData[seriesIdx];
+            
+            try {
+                const response = await fetch(`${appConfig.serverUrl}${appConfig.apiPrefix}/studies/${studyUid}/series/${seriesUid}/instances`);
+                if (!response.ok) throw new Error('Failed to fetch instances');
+                
+                instancesData = await response.json();
+                displayInstances();
+                
+                document.querySelectorAll('.tab').forEach((t, i) => {
+                    t.classList.remove('active');
+                    if (i === 2) t.classList.add('active');
+                });
+            } catch (err) {
+                showError(err.message);
+                if (appConfig.enableLogging) console.error('Load instances failed:', err);
+            }
+        }
+
+        function displayInstances() {
+            const patientName = currentStudy['00100010']?.Value?.[0]?.Alphabetic || 'N/A';
+            const seriesDesc = currentSeries['0008103E']?.Value?.[0] || 'Series';
+            
+            updateBreadcrumb([
+                { label: 'Studies', click: 'displayStudies()' },
+                { label: patientName, click: 'displaySeries()' },
+                { label: seriesDesc, click: null }
+            ]);
+            
+            document.getElementById('resultsTitle').textContent = 'Instances';
+            document.getElementById('resultsCount').textContent = `${instancesData.length} items`;
+
+            const table = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Instance Number</th>
+                                <th>SOP Class UID</th>
+                                <th>SOP Instance UID</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${instancesData.map((instance, idx) => {
+                                const instanceNum = instance['00200013']?.Value?.[0] || idx + 1;
+                                const sopClassUid = instance['00080016']?.Value?.[0] || 'N/A';
+                                const sopInstanceUid = instance['00080018']?.Value?.[0] || 'N/A';
+                                
+                                return `
+                                    <tr>
+                                        <td>${instanceNum}</td>
+                                        <td>${sopClassUid.substring(0, 30)}...</td>
+                                        <td>${sopInstanceUid.substring(0, 30)}...</td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="icon-btn" title="View Image">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                                <button class="icon-btn" title="Download">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            document.getElementById('resultsContainer').innerHTML = table;
+        }
+
+        function selectStudy(idx) {
+            const studyUid = studiesData[idx]['0020000D']?.Value?.[0];
+            loadSeries(studyUid, idx);
+        }
+
+        function selectSeries(idx) {
+            const studyUid = seriesData[idx]['0020000D']?.Value?.[0];
+            const seriesUid = seriesData[idx]['0020000E']?.Value?.[0];
+            loadInstances(studyUid, seriesUid, idx);
+        }
+
+        function updateBreadcrumb(items) {
+            const container = document.getElementById('breadcrumbContainer');
+            if (items.length <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+
+            const breadcrumb = items.map((item, idx) => {
+                if (idx === items.length - 1) {
+                    return `<span>${item.label}</span>`;
+                }
+                return `<a onclick="${item.click}">${item.label}</a><span>/</span>`;
+            }).join('');
+
+            container.innerHTML = `<div class="breadcrumb">${breadcrumb}</div>`;
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadConfig();
+            checkServerStatus();
+            // Start auto-refresh interval
+            refreshInterval = setInterval(checkServerStatus, appConfig.autoRefreshInterval);
+            
+            if (appConfig.enableLogging) {
+                console.log('DICOM PACS Interface initialized');
+                console.log('Configuration:', appConfig);
+            }
+        });
+    </script>
+</body>
+</html>
